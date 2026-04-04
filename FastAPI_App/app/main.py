@@ -3,6 +3,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from .routes.base import register_routes
+from .routes.trading import router as trading_router
 from .core.config import settings
 
 
@@ -54,6 +55,7 @@ app.add_middleware(
 )
 
 register_routes(app)
+app.include_router(trading_router)
 
 
 @app.get("/health", tags=["Health"])

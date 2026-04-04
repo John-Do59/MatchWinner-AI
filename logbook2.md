@@ -33,10 +33,15 @@ Pivot vers une approche conservatrice de type "Hedge Fund".
     - **ROI FINAL** : **-0.5% (Breakeven)**. Le modèle a épongé la marge du bookmakers.
     - **Découverte Stratégique** : Une forte inefficience du marché a été identifiée sur les **victoires à l'extérieur (Away)**, représentant 63% des opportunités de valeur.
 
+## 🏗️ Phase 5 : Architecture API Microservices (V7)
+Afin de préparer l'interface (Dashboard Vue.js), une séparation stricte des responsabilités (Séparation of Concerns) a été implémentée :
+- **FastAPI_ML (Le Cerveau)** : Isolé de la mémoire utilisateur. Il charge le modèle V6.3, effectue ses calculs probabilistes froids (`GET /trading/signals/scan`) et émet des signaux (opportunités) basés sur l'EV et le Kelly Criterion, sans rien stocker.
+- **FastAPI_App (Le Système + Mémoire)** : Gère le monde réel. Il stocke les sessions, les paris utilisateurs (`Bet`), l'historique de capital (`BankrollHistory`) et s'assure du bon suivi de performance (`GET /trading/bankroll`).
+
 ## 🚀 Prochaines Étapes
-1. **Multi-Ligues** : Tester la robustesse de la V6.3 sur la Premier League et la Liga.
-2. **Data Live** : Intégrer les lineups (compositions d'équipes) 1h avant le match pour l'Alpha final.
-3. **Sentiment Analysis** : Ajouter le volume de paris (Market Sentiment) pour détecter les sur-réactions du public.
+1. **Frontend Vue.js (Dashboard V7)** : Développer l'interface connectée aux deux microservices pour afficher les signaux, enregistrer les ordres de paris, et tracer le graphique de capital (Bankroll).
+2. **Multi-Ligues** : Tester la robustesse de la V6.3 sur la Premier League et la Liga.
+3. **Data Live** : Intégrer les lineups (compositions d'équipes) 1h avant le match pour l'Alpha final.
 
 ---
-*Date : 4 Avril 2026* | *Version : 6.3 - Trading Stable*
+*Date : 4 Avril 2026* | *Version : 7.0 - API Trading System Ready*

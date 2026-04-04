@@ -7,6 +7,7 @@ from .routes.predict import register_routes
 from .routes.train import register_routes as register_train_routes
 from .routes.dashboard import register_dashboard_routes
 from .routes.ingestion import register_routes as register_ingestion_routes
+from .routes.trading import router as trading_router
 from .core.config import settings
 from .database import engine, Base, SessionLocal
 
@@ -51,6 +52,7 @@ register_routes(app)
 register_train_routes(app)
 register_dashboard_routes(app)
 register_ingestion_routes(app)
+app.include_router(trading_router)
 
 @app.get("/health", tags=["Health"])
 def health_check():

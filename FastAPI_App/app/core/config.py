@@ -8,7 +8,7 @@ class Settings(BaseSettings):
     PROJECT_NAME: str = "Match Prediction App - Application API"
     PROJECT_VERSION: str = "0.1.0"
     
-    DATABASE_URL: str = os.getenv("DATABASE_URL", "postgresql://localhost/footballapp_db")
+    DATABASE_URL: str = os.getenv("DATABASE_APP_URL", os.getenv("DATABASE_URL", "postgresql://localhost/footballapp_app_v2"))
     
     SECRET_KEY: str = os.getenv("SECRET_KEY", "your-super-secret-key-change-me")
     ALGORITHM: str = "HS256"

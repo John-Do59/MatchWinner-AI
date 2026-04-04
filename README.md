@@ -35,9 +35,16 @@ Le projet a évolué d'un simple modèle de classification vers un **système de
 
 ---
 
+### 3. Architecture Backend Microservices (FastAPI - V7)
+L'intelligence prédictive a été découplée de la persistance utilisateur pour préparer le Dashboard.
+- **FastAPI_ML (Le Cerveau)** : Expose un endpoint mathématique de scan brut (`GET /trading/signals/scan`) où le modèle ML, la calibration et le Kelly Criterion opèrent "à chaud".
+- **FastAPI_App (Mémoire & Métier)** : Expose les endpoints de suivi (`GET /trading/signals`, `POST /trading/bet`, `GET /trading/bankroll`). Gère la Bankroll (suivi du capital, ROI) en fonction des paris des utilisateurs.
+
+---
+
 ## 📖 Historique de Développement
-Pour un détail complet de l'évolution technique (V1 à V6.3), consultez les logbooks :
-- **[Logbook 2](logbook2.md)** : Passage du ML à la gestion du risque (Quant Trading).
+Pour un détail complet de l'évolution technique (V1 à V7), consultez les logbooks :
+- **[Logbook 2](logbook2.md)** : Évolution chronologique des découvertes (Du ML Brut au Quant Trading, puis l'architecture API).
 
 ---
 
