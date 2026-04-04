@@ -2,28 +2,29 @@
 env/
 venv/
 .venv/
-FastAPI_App/venv/
-FastAPI_ML/venv/
 
-# Fichiers compilés Python
+# Python Cache
 __pycache__/
 *.pyc
 
-# Fichiers de configuration locaux
+# Local Config
 .env
 
-# Cache de pytest
+# Tests
 .pytest_cache/
 
-# Bases de données SQLite
+# Databases & Models
 *.db
-FastAPI_App/*.db
-FastAPI_ML/*.db
-
-# Modèles
 *.joblib
 *.csv
+*.pt
+*.h5
 
-# IntelliJ
+# Données (Trop volumineuses pour GitHub)
+Data/
+data/
+
+# IDE
 .idea/
-.idea
+.vscode/
+.DS_Store
